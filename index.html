@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>10 Rules for Clear Communication</title>
+  <meta name="description" content="상대가 적은 인지 비용으로 핵심을 이해하고 신뢰하고 기억하고 행동하게 만드는 10가지 커뮤니케이션 원칙. Minto · Gowers · Heath · Duarte · NVC · CDC 기반." />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="10 Rules for Clear Communication" />
+  <meta property="og:description" content="결론을 먼저 말하고, 쉬운 말과 구체적 근거로 신뢰를 만들며, 공감과 행동 요청으로 마무리하라." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0C'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='ui-monospace,monospace' font-size='16' fill='%2300C2A8' font-weight='700'%3E10%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:    '#0B0B0C',
+            paper:  '#EAE8E4',
+            muted:  '#8A8780',
+            card:   '#141416',
+            line:   '#26252A',
+            accent: '#00C2A8', // teal — voice/clarity signature, distinct from web-design repo (orange)
+          },
+          fontFamily: {
+            serif: ['ui-serif','Georgia','"Times New Roman"','serif'],
+            sans:  ['system-ui','-apple-system','"Helvetica Neue"','Arial','sans-serif'],
+            mono:  ['ui-monospace','"SF Mono"','Menlo','Consolas','monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-feature-settings: "ss01","cv11"; -webkit-font-smoothing: antialiased; }
+    .hairline { background: linear-gradient(to right, transparent, #26252A 12%, #26252A 88%, transparent); height: 1px; }
+    .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: transparent; z-index: 50; }
+    .progress > span { display: block; height: 100%; width: 0%; background: #00C2A8; transition: width 80ms linear; }
+    .rule-card { transition: transform .25s ease-out, border-color .25s ease-out; }
+    .rule-card:hover, .rule-card:focus-within { transform: translateY(-4px); border-color: #00C2A8; }
+    .rule-num { transition: color .25s ease-out, letter-spacing .25s ease-out; }
+    .rule-card:hover .rule-num, .rule-card:focus-within .rule-num { color: #00C2A8; letter-spacing: -0.04em; }
+    :focus-visible { outline: 2px solid #00C2A8; outline-offset: 3px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .rule-card, .rule-num { transition: none; }
+      .progress > span { transition: none; }
+    }
+    section[id] { scroll-margin-top: 24px; }
+    /* signature: pull-quote bar */
+    blockquote.pullquote {
+      border-left: 2px solid #00C2A8;
+      padding-left: 1.25rem;
+    }
+  </style>
+</head>
+<body class="bg-ink text-paper font-sans antialiased selection:bg-accent selection:text-ink">
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <a href="#rules" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-accent focus:text-ink focus:px-3 focus:py-2 focus:rounded">Skip to rules</a>
+
+  <header class="px-6 md:px-10 pt-6 md:pt-8">
+    <nav aria-label="Primary" class="flex items-center justify-between text-xs md:text-sm font-mono tracking-widest uppercase text-muted">
+      <a href="#top" class="text-paper hover:text-accent">10·rules · comms</a>
+      <div class="hidden sm:flex items-center gap-6">
+        <a href="#why" class="hover:text-paper">Why</a>
+        <a href="#rules" class="hover:text-paper">Rules</a>
+        <a href="#formula" class="hover:text-paper">Formula</a>
+      </div>
+      <a href="https://github.com/cskwork/communication-10-rules" class="hover:text-paper" rel="noopener">GitHub →</a>
+    </nav>
+  </header>
+
+  <!-- HERO — Rule 01: bottom line first. -->
+  <main id="top">
+    <section class="px-6 md:px-10 pt-16 md:pt-28 pb-20 md:pb-32 max-w-[1280px] mx-auto">
+      <p class="font-mono text-xs md:text-sm uppercase tracking-[0.2em] text-muted">Manifesto · 2026 · v1.0</p>
+      <h1 class="font-serif font-medium text-[clamp(2.5rem,8vw,7rem)] leading-[0.95] tracking-[-0.02em] mt-6">
+        Say the point<br />
+        <span class="italic text-accent">first.</span>
+      </h1>
+      <p class="mt-8 md:mt-10 max-w-2xl text-lg md:text-xl text-paper/80 leading-relaxed">
+        명확한 커뮤니케이션은 상대가 <strong class="text-paper">적은 인지 비용으로 핵심을 이해하고, 신뢰하고, 기억하고, 행동하게</strong> 만드는 것.
+        Minto · Gowers · Heath · Duarte · NVC · CDC 가 합의한 10가지 규칙.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-3">
+        <a href="#rules" class="inline-flex items-center gap-2 bg-accent text-ink px-5 py-3 rounded-full text-sm md:text-base font-medium hover:brightness-110">
+          View the 10 rules <span aria-hidden="true">↓</span>
+        </a>
+        <a href="https://github.com/cskwork/communication-10-rules" rel="noopener" class="inline-flex items-center gap-2 border border-line text-paper px-5 py-3 rounded-full text-sm md:text-base font-medium hover:border-accent hover:text-accent">
+          Read on GitHub <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-10 text-sm">
+        <div>
+          <div class="font-mono text-muted text-xs uppercase tracking-widest">Structure</div>
+          <div class="mt-2 text-paper">Minto · Plain Language</div>
+        </div>
+        <div>
+          <div class="font-mono text-muted text-xs uppercase tracking-widest">Memory</div>
+          <div class="mt-2 text-paper">Heath · Duarte</div>
+        </div>
+        <div>
+          <div class="font-mono text-muted text-xs uppercase tracking-widest">Relationship</div>
+          <div class="mt-2 text-paper">NVC · Crucial Conversations</div>
+        </div>
+        <div>
+          <div class="font-mono text-muted text-xs uppercase tracking-widest">Crisis</div>
+          <div class="mt-2 text-paper">CDC CERC · J&amp;J Tylenol</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hairline mx-6 md:mx-10"></div>
+
+    <!-- WHY -->
+    <section id="why" class="px-6 md:px-10 py-20 md:py-28 max-w-[1280px] mx-auto">
+      <div class="grid md:grid-cols-12 gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-muted">01 — Why these 10</p>
+        </div>
+        <div class="md:col-span-8">
+          <h2 class="font-serif text-3xl md:text-5xl tracking-[-0.01em] leading-[1.05]">
+            기술이 아니라
+            <span class="text-muted">반복되는 원칙</span>만 추렸다.
+          </h2>
+          <div class="mt-8 grid md:grid-cols-2 gap-x-10 gap-y-6 text-paper/80 leading-relaxed">
+            <p>발표·보고·위기·협상·리더십. 영역이 달라도 좋은 커뮤니케이션은 같은 골격을 가진다. 결론은 먼저, 근거는 위계적으로, 말은 쉽게, 사실은 정직하게, 행동은 구체적으로.</p>
+            <p>역사적 사례 — JFK 의 달 연설, MLK 의 *I Have a Dream*, Jobs 의 iPhone 발표, Buffett 의 주주서한, Chesky 의 감원 메시지, J&amp;J 의 Tylenol 위기 — 도 같은 규칙을 따른다.</p>
+          </div>
+          <blockquote class="pullquote mt-10 font-serif italic text-xl md:text-2xl text-paper/90">
+            상대의 질문에 맞춰 결론을 먼저 말하고, 쉬운 말과 구체적 근거로 신뢰를 만들며, 공감과 행동 요청으로 마무리하라.
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <div class="hairline mx-6 md:mx-10"></div>
+
+    <!-- RULES -->
+    <section id="rules" class="px-6 md:px-10 py-20 md:py-28 max-w-[1280px] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-muted">02 — The rules</p>
+          <h2 class="font-serif text-4xl md:text-6xl tracking-[-0.02em] leading-[1] mt-3">
+            Ten <span class="italic text-accent">non-negotiables.</span>
+          </h2>
+        </div>
+        <p class="md:max-w-sm text-paper/70">각 규칙에 <em>왜</em>, <em>어떻게 적용</em>, <em>체크리스트</em>가 들어 있다. 카드에서 GitHub 원문으로 이동.</p>
+      </div>
+
+      <ol class="grid grid-cols-1 md:grid-cols-2 gap-px bg-line border border-line">
+        <li class="rule-card bg-card p-8 md:p-10 border border-transparent">
+          <a href="https://github.com/cskwork/communication-10-rules/blob/main/rules/01-bottom-line-first.md" rel="noopener" class="block">
+            <div class="flex items-baseline justify-between">
+              <span class="rule-num font-mono text-5xl md:text-6xl text-muted tracking-tight">01</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Bottom line</span>
+            </div>
+            <h3 class="mt-6 font-serif text-2xl md:text-3xl leading-tight">Say the point first.</h3>
+            <p class="mt-3 text-paper/70 leading-relaxed">한 문장 결론으로 시작한다. “결론은 X. 이유는 셋.”</p>
+          </a>
+        </li>
+        <li class="rule-card bg-card p-8 md:p-10 border border-transparent">
+          <a href="https://github.com/cskwork/communication-10-rules/blob/main/rules/02-audience-question.md" rel="noopener" class="block">
+            <div class="flex items-baseline justify-between">
+              <span class="rule-num font-mono text-5xl md:text-6xl text-muted tracking-tight">02</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Audience</span>
+            </div>
+            <h3 class="mt-6 font-serif text-2xl md:text-3xl leading-tight">Start from their question.</h3>
+            <p class="mt-3 text-paper/70 leading-relaxed">상대가 아는 것 / 걱정하는 것 / 결정할 것 순서로 짠다.</p>
+          </a>
+        </li>
+        <li class="rule-card bg-card p-8 md:p-10 border border-transparent">
+          <a href="https://github.com/cskwork/communication-10-rules/blob/main/rules/03-pyramid-structure.md" rel="noopener" class="block">
+            <div class="flex items-baseline justify-between">
+              <span class="rule-num font-mono text-5xl md:text-6xl text-muted tracking-tight">03</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Pyramid</span>
+            </div>
+            <h3 class="mt-6 font-serif text-2xl md:text-3xl leading-tight">One claim, three reasons.</h3>
+            <p class="mt-3 text-paper/70 leading-relaxed">핵심 1 + 근거 3 + 각 근거별 증거. Minto pyramid.</p>
+          </a>
+        </li>
+        <li class="rule-card bg-card p-8 md:p-10 border border-transparent">
+          <a href="https://github.com/cskwork/communication-10-rules/blob/main/rules/04-plain-language.md" rel="noopener" class="block">
+            <div class="flex items-baseline justify-between">
+              <span class="rule-num font-mono text-5xl md:text-6xl text-muted tracking-tight">04</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Plain</span>
+            </div>
+            <h3 class="mt-6 font-serif text-2xl md:text-3xl leading-tight">Short. Simple. Human.</h3>
+            <p class="mt-3 text-paper/70 leading-relaxed">능동태, 동사, 사람. 전문어와 명사화는 줄인다.</p>
+          </a>
+        </li>
+        <li class="rule-card bg-card p-8 md:p-10 border border-transparent">
+          <a href="https://github.com/cskwork/communication-10-rules/blob/main/rules/05-concrete-over-abstract.md" rel="noopener" class="block">
+            <div class="flex items-baseline justify-between">
+              <span class="rule-num font-mono text-5xl md:text-6xl text-muted tracking-tight">05</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Concrete</span>
+            </div>
+            <h3 class="mt-6 font-serif text-2xl md:text-3xl leading-tight">Numbers, scenes, examples.</h3>
+            <p class="mt-3 text-paper/70 leading-relaxed">추상어 뒤에는 반드시 숫자·장면·비교를 붙인다.</p>
+          </a>
+        </li>
+        <li class="rule-card bg-card p-8 md:p-10 border border-transparent">
+          <a href="https://github.com/cskwork/communication-10-rules/blob/main/rules/06-honest-uncertainty.md" rel="noopener" class="block">
+            <div class="flex items-baseline justify-between">
+              <span class="rule-num font-mono text-5xl md:text-6xl text-muted tracking-tight">06</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Honest</span>
+            </div>
+            <h3 class="mt-6 font-serif text-2xl md:text-3xl leading-tight">Name what you don’t know.</h3>
+            <p class="mt-3 text-paper/70 leading-relaxed">아는 것 / 모르는 것 / 확인 중 / 다음 업데이트.</p>
+          </a>
+        </li>
+        <li class="rule-card bg-card p-8 md:p-10 border border-transparent">
+          <a href="https://github.com/cskwork/communication-10-rules/blob/main/rules/07-empathy-first.md" rel="noopener" class="block">
+            <div class="flex items-baseline justify-between">
+              <span class="rule-num font-mono text-5xl md:text-6xl text-muted tracking-tight">07</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Empathy</span>
+            </div>
+            <h3 class="mt-6 font-serif text-2xl md:text-3xl leading-tight">Acknowledge before you assert.</h3>
+            <p class="mt-3 text-paper/70 leading-relaxed">공감 → 사실 → 판단 기준 → 다음 단계.</p>
+          </a>
+        </li>
+        <li class="rule-card bg-card p-8 md:p-10 border border-transparent">
+          <a href="https://github.com/cskwork/communication-10-rules/blob/main/rules/08-contrast.md" rel="noopener" class="block">
+            <div class="flex items-baseline justify-between">
+              <span class="rule-num font-mono text-5xl md:text-6xl text-muted tracking-tight">08</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Contrast</span>
+            </div>
+            <h3 class="mt-6 font-serif text-2xl md:text-3xl leading-tight">Show the gap to the future.</h3>
+            <p class="mt-3 text-paper/70 leading-relaxed">“지금은 A. 하지만 B 를 하면 C 가 가능.”</p>
+          </a>
+        </li>
+        <li class="rule-card bg-card p-8 md:p-10 border border-transparent">
+          <a href="https://github.com/cskwork/communication-10-rules/blob/main/rules/09-call-to-action.md" rel="noopener" class="block">
+            <div class="flex items-baseline justify-between">
+              <span class="rule-num font-mono text-5xl md:text-6xl text-muted tracking-tight">09</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Action</span>
+            </div>
+            <h3 class="mt-6 font-serif text-2xl md:text-3xl leading-tight">Who, what, by when.</h3>
+            <p class="mt-3 text-paper/70 leading-relaxed">행동 요청은 4 요소: WHO · WHAT · BY WHEN · VERIFY.</p>
+          </a>
+        </li>
+        <li class="rule-card bg-card p-8 md:p-10 border border-transparent">
+          <a href="https://github.com/cskwork/communication-10-rules/blob/main/rules/10-safety-feedback.md" rel="noopener" class="block">
+            <div class="flex items-baseline justify-between">
+              <span class="rule-num font-mono text-5xl md:text-6xl text-muted tracking-tight">10</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Loop</span>
+            </div>
+            <h3 class="mt-6 font-serif text-2xl md:text-3xl leading-tight">Close the loop.</h3>
+            <p class="mt-3 text-paper/70 leading-relaxed">이해 확인 · 누락 확인 · 다음 행동 확인. 항상 묻는다.</p>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <div class="hairline mx-6 md:mx-10"></div>
+
+    <!-- FORMULA — Rule 09: explicit example -->
+    <section id="formula" class="px-6 md:px-10 py-20 md:py-28 max-w-[1280px] mx-auto">
+      <div class="grid md:grid-cols-12 gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-muted">03 — Apply</p>
+          <h2 class="font-serif text-3xl md:text-5xl tracking-[-0.01em] leading-[1.05] mt-3">
+            한 메시지에<br />
+            <span class="text-accent italic">담는 순서.</span>
+          </h2>
+        </div>
+        <div class="md:col-span-8">
+          <ol class="grid grid-cols-1 md:grid-cols-7 gap-3 text-sm font-mono uppercase tracking-widest text-muted">
+            <li class="border border-line p-3 rounded text-paper">상대의 질문</li>
+            <li class="border border-line p-3 rounded text-paper">한 문장 결론</li>
+            <li class="border border-line p-3 rounded text-paper">근거 3</li>
+            <li class="border border-line p-3 rounded text-paper">구체 증거</li>
+            <li class="border border-line p-3 rounded text-paper">우려 인정</li>
+            <li class="border border-line p-3 rounded text-paper">행동 요청</li>
+            <li class="border border-accent p-3 rounded text-accent">확인 질문</li>
+          </ol>
+          <div class="mt-10 bg-card border border-line rounded-lg p-6 md:p-8 leading-relaxed">
+            <p class="font-mono text-xs uppercase tracking-widest text-muted mb-4">Example</p>
+            <p class="text-paper/90">
+              “결론부터 말씀드리면, 이번 분기에는 A 보다 <span class="text-accent">B 에 집중</span>해야 합니다. 이유는 세 가지입니다.
+              첫째, 고객 이탈의 주원인이 가격이 아니라 사용 난이도입니다.
+              둘째, B 는 4 주 안에 개선 가능합니다.
+              셋째, A 는 비용 대비 효과가 불확실합니다.
+              다만 이 결정이 영업팀에 부담을 줄 수 있다는 점은 알고 있습니다.
+              그래서 이번 주에는 B 개선안만 확정하고, 다음 주에 영업팀 우려를 반영한 실행 계획을 만들겠습니다.
+              <span class="text-accent">오늘 필요한 결정은 ‘B 우선순위 승인’</span>입니다.”
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hairline mx-6 md:mx-10"></div>
+
+    <!-- MANIFESTO -->
+    <section id="manifesto" class="px-6 md:px-10 py-24 md:py-40 max-w-[1280px] mx-auto">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-muted">04 — In one sentence</p>
+      <p class="mt-8 font-serif text-3xl md:text-6xl leading-[1.1] tracking-[-0.015em] max-w-5xl">
+        “<span class="text-accent italic">상대의 질문에 맞춰 결론을 먼저</span> 말하고,
+        쉬운 말과 구체적 근거로
+        <span class="text-accent italic">신뢰를 만들며,</span>
+        <span class="underline decoration-accent decoration-2 underline-offset-8">공감과 행동 요청</span>으로 마무리하라.”
+      </p>
+    </section>
+  </main>
+
+  <footer class="border-t border-line">
+    <div class="px-6 md:px-10 py-12 max-w-[1280px] mx-auto grid md:grid-cols-12 gap-8 text-sm">
+      <div class="md:col-span-5">
+        <div class="font-mono uppercase tracking-[0.2em] text-muted text-xs">10·rules · communication</div>
+        <p class="mt-3 text-paper/70 max-w-md">Clear-communication principles repo. PRs welcome — challenge or refine any rule with evidence.</p>
+      </div>
+      <div class="md:col-span-4">
+        <div class="font-mono uppercase tracking-[0.2em] text-muted text-xs">References</div>
+        <ul class="mt-3 space-y-2 text-paper/80">
+          <li><a class="hover:text-accent" href="https://www.barbaraminto.com/" rel="noopener">Minto · Pyramid Principle</a></li>
+          <li><a class="hover:text-accent" href="https://heathbrothers.com/books/made-to-stick/" rel="noopener">Heath · Made to Stick</a></li>
+          <li><a class="hover:text-accent" href="https://www.duarte.com/blog/ultimate-guide-to-contrast/" rel="noopener">Duarte · Contrast</a></li>
+          <li><a class="hover:text-accent" href="https://baynvc.org/basics-of-nonviolent-communication/" rel="noopener">Rosenberg · NVC</a></li>
+          <li><a class="hover:text-accent" href="https://www.cdc.gov/radiation-emergencies/php/communication-resources/cerc-rad.html" rel="noopener">CDC · CERC</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-3">
+        <div class="font-mono uppercase tracking-[0.2em] text-muted text-xs">Repo</div>
+        <a href="https://github.com/cskwork/communication-10-rules" rel="noopener" class="mt-3 inline-flex items-center gap-2 text-paper hover:text-accent">github.com/cskwork/communication-10-rules →</a>
+        <p class="mt-6 text-muted text-xs">© 2026 · MIT License</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('progressBar');
+      if (!bar) return;
+      var ticking = false;
+      function update() {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+        bar.style.width = pct + '%';
+        ticking = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+      }, { passive: true });
+      update();
+    })();
+  </script>
+</body>
+</html>
